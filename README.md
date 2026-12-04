@@ -105,3 +105,5 @@ Let’s break this down using our **Potluck Analogy**:
 
 
 # Implementing a basic graph convolution
+![alt text](image-2.png)
+Neural Message Passing for Quantum Chemistry by Justin Gilmer and colleagues, 2017, https://arxiv.org/abs/1704.01212.![alt text](image-3.png)!
