@@ -107,3 +107,34 @@ Let’s break this down using our **Potluck Analogy**:
 # Implementing a basic graph convolution
 ![alt text](image-2.png)
 Neural Message Passing for Quantum Chemistry by Justin Gilmer and colleagues, 2017, https://arxiv.org/abs/1704.01212.![alt text](image-3.png)!
+![alt text](image-4.png)
+ Math Behind the Code
+ where:
+
+X
+W
+2
+XW 
+2
+​
+ : Transform features for messaging.
+A
+(
+X
+W
+2
+)
+A(XW 
+2
+​
+ ): Aggregate messages from neighbors.
+X
+W
+1
+XW 
+1
+​
+ : Transform own features.
++
+b
++b: Add bias.
