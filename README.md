@@ -67,17 +67,7 @@ A graph convolution should also be invariant to node permutation: relabeling the
 
 Core graph-convolution equation:
 
-$$
-H^{(l+1)}
-=
-\sigma\left(
-\tilde{D}^{-\frac12}
-\tilde{A}
-\tilde{D}^{-\frac12}
-H^{(l)}
-W^{(l)}
-\right)
-$$
+$$H^{(l+1)} = \sigma\left( \tilde{D}^{-\frac{1}{2}} \tilde{A} \tilde{D}^{-\frac{1}{2}} H^{(l)} W^{(l)} \right)$$
 
 - $\tilde{A}$ is the adjacency matrix, usually including self-loops.
 - $\tilde{D}$ is the degree matrix derived from $\tilde{A}$.
@@ -93,15 +83,7 @@ The repository's introductory diagrams are preserved below.
 
 [`impl_graph_conv.ipynb`](impl_graph_conv.ipynb) and [`node_network_pytorch.ipynb`](node_network_pytorch.ipynb) implement `BasicGraphConvolutionLayer`.
 
-$$
-Y
-=
-AXW_2
-+
-XW_1
-+
-b
-$$
+$$Y = AXW_2 + XW_1 + b$$
 
 where:
 
@@ -168,7 +150,7 @@ X_K
 \end{bmatrix},
 \qquad
 A_B=
-\operatorname{blockdiag}(A_1,A_2,\ldots,A_K)
+\mathrm{blockdiag}(A_1,A_2,\ldots,A_K)
 $$
 
 The block-diagonal adjacency prevents message passing across graph boundaries.
@@ -299,15 +281,7 @@ The notebook performs the following sequence:
 
 The training objective is:
 
-$$
-\mathcal L
-=
-\frac{1}{N}
-\sum_{g=1}^{N}
-\left(
-\hat y_g-y_g
-\right)^2
-$$
+$$\mathcal{L} = \frac{1}{N} \sum_{g=1}^{N} \left( \hat{y}_g - y_g \right)^2$$
 
 The notebook does not define a held-out test metric or target normalization. It reports epoch-level average training and validation loss and plots predictions for the selected target.
 
