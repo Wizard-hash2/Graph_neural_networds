@@ -37,9 +37,7 @@ Graph classification or molecular regression
 
 A graph is represented by:
 
-$$
-G=(V,E)
-$$
+$$G=(V,E)$$
 
 - **Nodes** $V$ represent entities such as atoms or people.
 - **Edges** $E$ represent relationships or bonds.
@@ -140,33 +138,17 @@ Graph batches are variable-sized: molecules or other graph instances do not shar
 
 For graph $i$ with $N_i$ nodes, the batch matrix is constructed as:
 
-$$
-X_B=
-\begin{bmatrix}
-X_1\\
-X_2\\
-\vdots\\
-X_K
-\end{bmatrix},
-\qquad
-A_B=
-\mathrm{blockdiag}(A_1,A_2,\ldots,A_K)
-$$
+$$X_B=\begin{bmatrix}X_1\\X_2\\\vdots\\X_K\end{bmatrix},\qquad A_B=\mathrm{blockdiag}(A_1,A_2,\ldots,A_K)$$
 
 The block-diagonal adjacency prevents message passing across graph boundaries.
 
 The node-ownership matrix $B$ has one row per graph and one column per concatenated node:
 
-$$
-B_{ig}=1
-\quad\text{if node }g\text{ belongs to graph }i
-$$
+$$B_{ig}=1\quad\text{if node }g\text{ belongs to graph }i$$
 
 Global sum pooling is then:
 
-$$
-Z=BX_B
-$$
+$$Z=BX_B$$
 
 where row $i$ is the sum of all node embeddings belonging to graph $i$.
 
@@ -245,22 +227,11 @@ conv1_net = nn.Sequential(
 
 For edge $ji$, `NNConv` generates a weight matrix $W_\theta(e_{ji})$ from the bond attributes. Its message computation is represented as:
 
-$$
-m_{ji}
-=
-W_\theta(e_{ji})h_j
-$$
+$$m_{ji}=W_\theta(e_{ji})h_j$$
 
 Node $i$ is updated by an edge sum plus a root transformation:
 
-$$
-h_i'
-=
-Wh_i
-+
-\sum_{j\in\mathcal N(i)}
-W_\theta(e_{ji})h_j
-$$
+$$h_i'=Wh_i+\sum_{j\in\mathcal{N}(i)}W_\theta(e_{ji})h_j$$
 
 Unlike the basic adjacency-matrix layer, `NNConv` allows bond type to change how neighbor features are transformed.
 
@@ -304,15 +275,7 @@ PyG also provides the molecular graph implementation directly; the relevant NNCo
 
 For the manual implementation, a combined adjacency matrix is block-diagonal:
 
-$$
-A_B =
-\begin{bmatrix}
-A_1 & 0 & \cdots & 0\\
-0 & A_2 & \cdots & 0\\
-\vdots & \vdots & \ddots & \vdots\\
-0 & 0 & \cdots & A_K
-\end{bmatrix}
-$$
+$$A_B=\begin{bmatrix}A_1&0&\cdots&0\\0&A_2&\cdots&0\\\vdots&\vdots&\ddots&\vdots\\0&0&\cdots&A_K\end{bmatrix}$$
 
 The zero blocks prevent information transfer between graphs. The ownership matrix $B$ then separates their pooled embeddings.
 
